@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poseidon Esport — Trial Evaluation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login" class="login-wrap">
+  <div class="login-card">
+    <div class="brand-mark">P</div><p class="eyebrow">POSEIDON ESPORT</p><h1>Trial Evaluation</h1>
+    <p class="muted">Sistem penilaian resmi calon roster Free Fire.</p>
+    <form id="loginForm"><label>Email</label><input id="email" type="email" required placeholder="nama@email.com"><label>Password</label><input id="password" type="password" required placeholder="Password akun"><button class="primary full">Masuk</button></form>
+    <p id="loginMsg" class="message"></p><p class="tiny muted">Akun dibuat oleh admin melalui Supabase. Pendaftaran publik tidak dibuka.</p>
+  </div>
+</div>
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="side-brand"><div class="brand-mark small">P</div><div><b>POSEIDON</b><small>ESPORT MANAGEMENT</small></div></div>
+    <nav>
+      <button class="nav active" data-view="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav" data-view="players">♙ <span>Daftar Player</span></button>
+      <button class="nav" data-view="evaluate">✎ <span>Input Penilaian</span></button>
+      <button class="nav" data-view="results">▤ <span>Rekap & Ranking</span></button>
+    </nav>
+    <div class="side-bottom"><div id="userEmail" class="tiny"></div><span id="userRole" class="role-pill"></span><button id="logout" class="nav logout">↪ <span>Keluar</span></button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">TRIAL PLAYER FREE FIRE · 10 HARI</p><h2 id="pageTitle">Dashboard</h2></div><div class="top-tag">SEASON 2027</div></header>
+    <section id="dashboard" class="view">
+      <div class="hero"><div><p class="eyebrow light">WELCOME TO POSEIDON</p><h1>PLAYER EVALUATION<br><span>MANAGEMENT SYSTEM</span></h1><p>Pantau proses trial, nilai performa, dan tentukan roster terbaik.</p></div><div class="hero-symbol">P</div></div>
+      <div class="stats"><div class="stat"><small>Total Player</small><strong id="statPlayers">0</strong></div><div class="stat"><small>Penilaian Masuk</small><strong id="statEvaluations">0</strong></div><div class="stat"><small>Tahapan Trial</small><strong>4</strong></div><div class="stat"><small>Durasi Trial</small><strong>10 <i>hari</i></strong></div></div>
+      <div class="panel"><div class="panel-head"><div><h3>Tahapan Trial</h3><p class="muted">Alur evaluasi 10 hari</p></div></div><div class="stage-grid">
+      <div class="stage"><b>01</b><h4>Solo Day</h4><p>Hari 1–3 · 2 match/hari</p><small>Bobot akhir 25%</small></div>
+      <div class="stage"><b>02</b><h4>Duo Day</h4><p>Hari 4–6 · 2 match/hari</p><small>Bobot akhir 20%</small></div>
+      <div class="stage"><b>03</b><h4>Sniper Day</h4><p>Hari 7 · Craftland</p><small>Bobot akhir 10%</small></div>
+      <div class="stage"><b>04</b><h4>Squad Day</h4><p>Hari 8–10 · 2 match/hari</p><small>Bobot akhir 35%</small></div></div><p class="tiny muted">Attitude & disiplin dinilai terpisah dengan bobot akhir 10%.</p></div>
+      <div class="panel"><div class="panel-head"><h3>Catatan sistem</h3></div><p class="muted">Nilai akhir dihitung dari rata-rata penilaian evaluator pada setiap tahapan. Tahapan yang belum dinilai tidak dianggap bernilai nol; status hasil akan ditampilkan sebagai belum lengkap.</p></div>
+    </section>
+    <section id="players" class="view hidden">
+      <div class="panel"><div class="panel-head"><div><h3>Data Player Trial</h3><p class="muted">Kelola maksimal 10 peserta trial.</p></div><button id="addPlayerBtn" class="primary admin-only">+ Tambah Player</button></div>
+      <form id="playerForm" class="inline-form hidden"><input id="playerName" placeholder="Nickname player" required><input id="playerUid" placeholder="UID Free Fire"><input id="playerRole" placeholder="Role (opsional)"><button class="primary">Simpan</button><button type="button" id="cancelPlayer" class="ghost">Batal</button></form>
+      <div class="table-wrap"><table><thead><tr><th>Player</th><th>UID</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody id="playerRows"></tbody></table></div></div>
+    </section>
+    <section id="evaluate" class="view hidden">
+      <div class="panel"><div class="panel-head"><div><h3>Form Penilaian</h3><p class="muted">Isi skor 0–100 berdasarkan pengamatan pertandingan.</p></div></div>
+      <form id="evalForm">
+        <div class="form-grid"><div><label>Player</label><select id="evalPlayer" required><option value="">Pilih player</option></select></div><div><label>Tahapan</label><select id="evalStage"><option value="solo">Solo Day</option><option value="duo">Duo Day</option><option value="sniper">Sniper Day</option><option value="squad">Squad Day</option></select></div></div>
+        <div id="criteria" class="criteria-list"></div>
+        <div class="form-grid"><div><label>Attitude & Disiplin (0–100)</label><input id="attitudeScore" type="number" min="0" max="100" step="1" required placeholder="Masukkan skor attitude"></div><div><label>Catatan evaluator</label><textarea id="evalNotes" rows="3" placeholder="Kelebihan, kekurangan, dan catatan performa..."></textarea></div></div>
+        <button class="primary">Simpan Penilaian</button><p id="evalMsg" class="message"></p>
+      </form></div>
+    </section>
+    <section id="results" class="view hidden">
+      <div class="panel"><div class="panel-head"><div><h3>Rekapitulasi & Ranking</h3><p class="muted">Nilai akhir berdasarkan bobot tahapan trial.</p></div><button id="refreshResults" class="ghost">↻ Perbarui</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Player</th><th>Solo 25%</th><th>Duo 20%</th><th>Sniper 10%</th><th>Squad 35%</th><th>Attitude 10%</th><th>Nilai Akhir</th><th>Keputusan</th></tr></thead><tbody id="resultRows"></tbody></table></div>
+      <p class="tiny muted">Nilai akhir hanya muncul jika semua tahapan dan attitude sudah memiliki penilaian.</p></div>
+    </section>
+    <footer>POSEIDON ESPORT · INTERNAL TRIAL MANAGEMENT</footer>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>
